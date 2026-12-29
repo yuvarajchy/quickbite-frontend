@@ -19,3 +19,13 @@ export const registerSchema = z
 
 // TypeScript type created from the rules above
 export type RegisterData = z.infer<typeof registerSchema>;
+
+
+// Login form rules
+export const loginSchema = z.object({
+  email: z.email("Enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  rememberMe: z.boolean(),
+});
+
+export type LoginData = z.infer<typeof loginSchema>;
