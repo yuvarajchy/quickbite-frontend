@@ -1,0 +1,69 @@
+"use client";
+
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import AuthLayout from "../../components/AuthLayout";
+import InputField from "../../components/InputField";
+import { loginSchema, type LoginData } from "../../lib/schemas";
+
+export default function LoginPage() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginData>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "", rememberMe: false },
+  });
+
+  // Runs only when every rule passes
+  const onSubmit = () => {
+    alert("Ready to send to backend");
+  };
+
+  return (
+    <AuthLayout title="Welcome Back!" subtitle="Login to your account">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <InputField
+          label="Email Address"
+          type="email"
+          placeholder="enter your email"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <InputField
+          label="Password"
+          type="password"
+          placeholder="enter your password"
+          error={errors.password?.message}
+          {...register("password")}
+        />
+
+        <div className="mb-4 flex items-center justify-between text-sm">
+          <label className="flex items-center gap-2 text-muted">
+            <input type="checkbox" {...register("rememberMe")} />
+            Remember me
+          </label>
+          <Link href="/forget-password" className="font-bold text-brand">
+            Forgot Password?
+          </Link>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full rounded-lg bg-brand py-2.5 font-bold text-white hover:bg-brand-dark"
+        >
+          Login
+        </button>
+      </form>
+
+      <p className="mt-4 text-center text-sm">
+        Don&apos;t have an account?{" "}
+        <Link href="/register" className="font-bold text-brand">
+          Sign up
+        </Link>
+      </p>
+    </AuthLayout>
+  );
+}
