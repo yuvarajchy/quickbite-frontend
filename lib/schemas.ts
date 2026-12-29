@@ -29,3 +29,11 @@ export const loginSchema = z.object({
 });
 
 export type LoginData = z.infer<typeof loginSchema>;
+
+
+// Forget password form rules
+export const forgetPasswordSchema = z.object({
+  email: z.email("Enter a valid email address"),
+});
+
+export type ForgetPasswordData = z.infer<typeof forgetPasswordSchema>;
