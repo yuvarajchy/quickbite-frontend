@@ -37,3 +37,11 @@ export const forgetPasswordSchema = z.object({
 });
 
 export type ForgetPasswordData = z.infer<typeof forgetPasswordSchema>;
+
+
+// Homepage search rules
+export const searchSchema = z.object({
+  query: z.string().trim().min(2, "Type at least 2 characters to search"),
+});
+
+export type SearchData = z.infer<typeof searchSchema>;
