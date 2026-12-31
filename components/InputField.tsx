@@ -12,18 +12,18 @@ export default function InputField({
   ...inputProps
 }: InputFieldProps) {
   return (
-    <div className="mb-3">
-      <label htmlFor={inputProps.name} className="mb-1 block text-sm font-bold">
+    <div className="mb-4">
+      <label htmlFor={inputProps.name} className="mb-1.5 block text-base font-bold">
         {label}
       </label>
       <input
         id={inputProps.name}
         {...inputProps}
-        className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:border-brand ${
+        className={`w-full rounded-lg border px-4 py-3 text-lg outline-none focus:border-brand ${
           error ? "border-red-500" : "border-gray-300"
         }`}
       />
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   );
 }
