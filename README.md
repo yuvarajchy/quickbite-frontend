@@ -25,10 +25,16 @@ Open `http://localhost:3000`.
 
 | Page | URL | Form |
 |------|-----|------|
-| Home | `/` | Search |
+| Home (landing page) | `/` | Search |
 | Register | `/register` | Create an account |
 | Login | `/login` | Email, password, remember me |
 | Forget Password | `/forget-password` | Email |
+
+## Layout
+
+- The homepage scrolls through a hero with search, categories, restaurants, ordering steps and a footer.
+- Register, Login and Forget Password share a split screen layout.
+- On small screens the side panel is hidden and the cards rearrange.
 
 ## Validation Rules
 
@@ -46,7 +52,7 @@ The forms are not connected to the backend yet.
 
 ```
 app/          pages and global styles
-components/   Logo, AuthLayout, InputField, Navbar, SearchForm
+components/   Logo, AuthLayout, InputField, Navbar, SearchForm, HowItWorks, Footer
 lib/          validation schemas and sample data
 public/       logo image
 ```
