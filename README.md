@@ -23,18 +23,20 @@ Open `http://localhost:3000`.
 
 ## Pages
 
-| Page | URL | Form |
-|------|-----|------|
-| Home (landing page) | `/` | Search |
-| Register | `/register` | Create an account |
-| Login | `/login` | Email, password, remember me |
-| Forget Password | `/forget-password` | Email |
+| Page | URL | After validation succeeds |
+|------|-----|---------------------------|
+| Home (landing page) | `/` | Search shows an alert |
+| Register | `/register` | Opens the Login page |
+| Login | `/login` | Opens the Homepage |
+| Forget Password | `/forget-password` | Shows an alert |
+
+The forms are not connected to the backend yet.
 
 ## Layout
 
-- The homepage scrolls through a hero with search, categories, restaurants, ordering steps and a footer.
+- The homepage has a sticky navbar, hero, categories, restaurants, ordering steps and footer.
 - Register, Login and Forget Password share a split screen layout.
-- On small screens the side panel is hidden and the cards rearrange.
+- The layout adjusts to small screens.
 
 ## Validation Rules
 
@@ -45,14 +47,11 @@ Open `http://localhost:3000`.
 - Confirm password must match the password
 - Search text must be at least 2 characters
 
-When a form passes validation, it shows `Ready to send to backend`.
-The forms are not connected to the backend yet.
-
 ## Folder Structure
 
 ```
 app/          pages and global styles
-components/   Logo, AuthLayout, InputField, Navbar, SearchForm, HowItWorks, Footer
+components/   reusable layout, form and homepage parts
 lib/          validation schemas and sample data
 public/       logo image
 ```
