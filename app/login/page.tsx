@@ -21,7 +21,6 @@ export default function LoginPage() {
 
   // Runs only when every rule passes
   const onSubmit = () => {
-    alert("Ready to send to backend");
     router.push("/");
   };
 
