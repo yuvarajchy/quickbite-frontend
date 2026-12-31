@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthLayout from "../../components/AuthLayout";
@@ -8,6 +9,7 @@ import InputField from "../../components/InputField";
 import { registerSchema, type RegisterData } from "../../lib/schemas";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -17,6 +19,7 @@ export default function RegisterPage() {
   // Runs only when every rule passes
   const onSubmit = () => {
     alert("Ready to send to backend");
+    router.push("/login");
   };
 
   return (
@@ -68,13 +71,13 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          className="mt-2 w-full rounded-lg bg-brand py-2.5 font-bold text-white hover:bg-brand-dark"
+          className="mt-2 w-full rounded-lg bg-brand py-3.5 text-lg font-bold text-white hover:bg-brand-dark"
         >
           Sign up
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm">
+      <p className="mt-5 text-center text-base">
         Already have an account?{" "}
         <Link href="/login" className="font-bold text-brand">
           Login
