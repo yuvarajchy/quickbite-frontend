@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthLayout from "../../components/AuthLayout";
@@ -8,6 +9,7 @@ import InputField from "../../components/InputField";
 import { loginSchema, type LoginData } from "../../lib/schemas";
 
 export default function LoginPage() {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -20,6 +22,7 @@ export default function LoginPage() {
   // Runs only when every rule passes
   const onSubmit = () => {
     alert("Ready to send to backend");
+    router.push("/");
   };
 
   return (
@@ -40,7 +43,7 @@ export default function LoginPage() {
           {...register("password")}
         />
 
-        <div className="mb-4 flex items-center justify-between text-sm">
+        <div className="mb-5 flex items-center justify-between text-base">
           <label className="flex items-center gap-2 text-muted">
             <input type="checkbox" {...register("rememberMe")} />
             Remember me
@@ -52,13 +55,13 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-brand py-2.5 font-bold text-white hover:bg-brand-dark"
+          className="w-full rounded-lg bg-brand py-3.5 text-lg font-bold text-white hover:bg-brand-dark"
         >
           Login
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm">
+      <p className="mt-5 text-center text-base">
         Don&apos;t have an account?{" "}
         <Link href="/register" className="font-bold text-brand">
           Sign up
