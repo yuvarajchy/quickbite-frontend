@@ -11,15 +11,20 @@ export default function HomePage() {
 
       {/* Hero section */}
       <section className="bg-brand-light">
-        <div className="mx-auto max-w-5xl px-4 py-20">
-          <h1 className="text-4xl font-bold sm:text-5xl">
-            Hungry? Order your favourite
-            <span className="block text-brand">food, delivered fast.</span>
-          </h1>
-          <p className="mt-4 text-lg text-muted">
-            Browse restaurants near you and track your order live.
-          </p>
-          <SearchForm />
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-20">
+          <div className="flex-1">
+            <h1 className="text-4xl font-bold sm:text-5xl">
+              Hungry? Order your favourite
+              <span className="block text-brand">food, delivered fast.</span>
+            </h1>
+            <p className="mt-4 text-lg text-muted">
+              Browse restaurants near you and track your order live.
+            </p>
+            <SearchForm />
+          </div>
+          <span aria-hidden="true" className="hidden text-9xl md:block">
+            🛵
+          </span>
         </div>
       </section>
 
@@ -31,7 +36,12 @@ export default function HomePage() {
               key={category.name}
               className="flex flex-col items-center gap-2 rounded-xl bg-white p-4"
             >
-              <span className={`h-10 w-10 rounded-full ${category.color}`} />
+              <span
+                aria-hidden="true"
+                className={`flex h-14 w-14 items-center justify-center rounded-full text-3xl ${category.color}`}
+              >
+                {category.icon}
+              </span>
               <span className="text-sm font-bold">{category.name}</span>
             </div>
           ))}
@@ -46,7 +56,12 @@ export default function HomePage() {
               key={restaurant.name}
               className="flex gap-3 rounded-xl bg-white p-3"
             >
-              <div className={`h-24 w-24 shrink-0 rounded-lg ${restaurant.color}`} />
+              <div
+                aria-hidden="true"
+                className={`flex h-24 w-24 shrink-0 items-center justify-center rounded-lg text-5xl ${restaurant.color}`}
+              >
+                {restaurant.icon}
+              </div>
               <div>
                 <h3 className="font-bold">{restaurant.name}</h3>
                 <p className="text-sm text-muted">{restaurant.cuisine}</p>
