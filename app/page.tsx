@@ -1,3 +1,4 @@
+import Footer from "../components/Footer";
 import HowItWorks from "../components/HowItWorks";
 import Navbar from "../components/Navbar";
 import SearchForm from "../components/SearchForm";
@@ -60,6 +61,7 @@ export default function HomePage() {
       </main>
 
       <HowItWorks />
+      <Footer />
     </>
   );
 }
