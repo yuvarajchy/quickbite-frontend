@@ -1,32 +1,14 @@
 import Footer from "../components/Footer";
+import Hero from "../components/Hero";
 import HowItWorks from "../components/HowItWorks";
 import Navbar from "../components/Navbar";
-import SearchForm from "../components/SearchForm";
 import { categories, restaurants } from "../lib/data";
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
-
-      {/* Hero section */}
-      <section className="bg-brand-light">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-20">
-          <div className="flex-1">
-            <h1 className="text-4xl font-bold sm:text-5xl">
-              Hungry? Order your favourite
-              <span className="block text-brand">food, delivered fast.</span>
-            </h1>
-            <p className="mt-4 text-lg text-muted">
-              Browse restaurants near you and track your order live.
-            </p>
-            <SearchForm />
-          </div>
-          <span aria-hidden="true" className="hidden text-9xl md:block">
-            🛵
-          </span>
-        </div>
-      </section>
+      <Hero />
 
       <main className="mx-auto max-w-5xl px-4 py-16">
         <h2 className="text-3xl font-bold">Browse by Category</h2>
@@ -47,7 +29,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <h2 id="restaurants" className="mt-16 text-3xl font-bold">
+        <h2 id="restaurants" className="mt-16 scroll-mt-24 text-3xl font-bold">
           Popular Restaurants
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

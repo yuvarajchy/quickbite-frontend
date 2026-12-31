@@ -17,23 +17,23 @@ export default function SearchForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 max-w-lg">
-      <div className="flex gap-2 rounded-xl border border-gray-200 bg-white p-1.5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-8 max-w-lg">
+      <div className="flex gap-2 rounded-full border border-gray-200 bg-white p-2 shadow-lg focus-within:border-brand">
         <input
           aria-label="Search food or restaurant"
           placeholder="Search food or restaurant..."
-          className="min-w-0 flex-1 px-3 text-sm outline-none"
+          className="min-w-0 flex-1 rounded-full px-4 outline-none"
           {...register("query")}
         />
         <button
           type="submit"
-          className="rounded-lg bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark"
+          className="rounded-full bg-brand px-6 py-3 font-bold text-white transition hover:bg-brand-dark"
         >
           Search
         </button>
       </div>
       {errors.query && (
-        <p className="mt-1 text-xs text-red-600">{errors.query.message}</p>
+        <p className="mt-2 pl-4 text-sm text-red-600">{errors.query.message}</p>
       )}
     </form>
   );
